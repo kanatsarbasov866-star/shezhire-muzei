@@ -49,7 +49,29 @@ nav a:hover{background:#ffffff14}nav a.on{background:var(--gold);color:#2a1a10;f
 @media (prefers-reduced-motion:reduce){.view.on{animation:none}}
 /* hero */
 .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;background:radial-gradient(120% 90% at 75% 40%,#5a3824 0%,#3a2317 55%,#26160d 100%);color:#f3e9da;padding:clamp(28px,5vw,72px) max(5vw,16px);position:relative;overflow:hidden}
-.hero h1{font-size:clamp(2.375rem,6vw,4.25rem);margin-bottom:.25em}
+
+.hero h1{margin:.05em 0 .1em}
+.t3d{perspective:900px;line-height:1;transform-style:preserve-3d}
+.t3d .l{display:block;position:relative;width:fit-content;transition:transform .25s ease-out;color:transparent;-webkit-text-fill-color:transparent;padding:0 .08em .1em 0;transform-style:preserve-3d}
+.t3d .l::before,.t3d .l::after{content:attr(data-t);position:absolute;inset:0;padding:inherit;pointer-events:none}
+.t3d .l::before{z-index:1;-webkit-text-fill-color:#4a2c0c;color:#4a2c0c;
+ text-shadow:1px 1px 0 #7d5317,2px 2px 0 #6f4612,3px 3px 0 #643e10,4px 4px 0 #5a370e,5px 5px 0 #51310c,6px 6px 0 #482b0a,7px 7px 0 #3f2508,10px 16px 22px rgba(0,0,0,.6),0 0 40px rgba(240,190,80,.25)}
+.t3d .l::after{z-index:2;
+ background:linear-gradient(105deg,transparent 42%,rgba(255,250,230,.95) 50%,transparent 58%) -150% 0/250% 100% no-repeat,
+ linear-gradient(180deg,#fff6d2 0%,#f6d77e 28%,#d9a63a 52%,#9c6618 74%,#e7bd57 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 6s ease-in-out infinite}
+.t3d .sm::after{animation-delay:.35s}
+.t3d .big{font-size:clamp(3.4rem,8vw,7.6rem);letter-spacing:.01em}
+.t3d .sm{font-size:clamp(2.1rem,4.6vw,4.4rem);margin-top:.08em}
+@keyframes shine{0%,55%{background-position:-150% 0,0 0}85%,100%{background-position:250% 0,0 0}}
+.t-orn{display:flex;align-items:center;gap:10px;color:var(--gold);margin:14px 0 18px;max-width:520px}
+.t-orn:before,.t-orn:after{content:"";height:2px;flex:1;background:linear-gradient(90deg,transparent,var(--gold))}.t-orn:after{background:linear-gradient(90deg,var(--gold),transparent)}
+.t-orn svg{width:2.4rem;height:2.4rem;filter:drop-shadow(0 2px 4px #0008)}
+.stage:before{content:"";position:absolute;inset:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(240,190,80,.32),rgba(240,190,80,.08) 60%,transparent 75%);animation:glow 5s ease-in-out infinite}
+@keyframes glow{50%{transform:scale(1.07);opacity:.75}}
+.hero .btn{background:linear-gradient(180deg,#f3d27a,#c9982f 60%,#a87a1c);box-shadow:0 6px 18px #0006,inset 0 1px 0 #fff6}
+.hero .btn.ghost{background:transparent;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.t3d .l::after,.stage:before{animation:none}}
 .hero .sub{font-size:1.125rem;color:#e2cfb3;margin:0 0 6px}
 .hero .motto{font-family:"PT Serif",serif;font-style:italic;font-size:clamp(1.1875rem,2.2vw,1.5rem);color:#f0cf7d;margin:18px 0 22px}
 .stage{position:relative;aspect-ratio:1/1;max-height:36rem;width:100%;cursor:grab;touch-action:pan-y}
@@ -184,7 +206,8 @@ footer b{color:#f0cf7d}
   <div class="hero"><svg class="rosette" aria-hidden="true"><use href="#rosette"/></svg><svg class="corner tl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner tr" aria-hidden="true"><use href="#corner"/></svg><svg class="corner bl" aria-hidden="true"><use href="#corner"/></svg><svg class="corner br" aria-hidden="true"><use href="#corner"/></svg>
     <div>
       <p class="sub" id="schoolName"></p>
-      <h1>«Шежіре» мектеп музейі</h1>
+      <h1 class="t3d" id="t3d" aria-label="«Шежіре» мектеп музейі"><span class="l big" data-t="«Шежіре»">«Шежіре»</span><span class="l sm" data-t="мектеп музейі">мектеп музейі</span></h1>
+      <div class="t-orn" aria-hidden="true"><svg><use href="#horn"/></svg></div>
       <p class="sub">Тарих тағылымы – ұрпаққа аманат!</p>
       <p class="motto">«Өткенін таныған ұрпақ – болашағын бағалайды»</p>
       <div class="btns">
@@ -503,6 +526,13 @@ $('#tiles').innerHTML=SECTIONS.slice(1).map((s,i)=>`<a class="tile" href="#${s[0
 ['#schoolName','#pSchool','#fSchool'].forEach(s=>$(s).textContent=M.school);
 ['#pPlace','#fPlace'].forEach(s=>$(s).textContent=M.place);
 
+
+/* 3D тақырып: тышқанмен сәл бұрылады */
+{const t=document.getElementById('t3d'),hero=t&&t.closest('.hero');
+ if(t&&matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches){
+  hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+   t.querySelectorAll('.l').forEach((l,i)=>l.style.transform=`rotateY(${x*14}deg) rotateX(${-y*12}deg) translateZ(${10+i*6}px)`)});
+  hero.addEventListener('pointerleave',()=>t.querySelectorAll('.l').forEach(l=>l.style.transform=''));}}
 /* router */
 function show(){const id=(location.hash||'#home').slice(1);const v=document.getElementById('v-'+id)?id:'home';
   document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
