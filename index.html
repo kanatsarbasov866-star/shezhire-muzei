@@ -95,10 +95,10 @@ nav a:hover{background:#ffffff14}nav a.on{background:var(--gold);color:#2a1a10;f
 figure{margin:0}
 /* timeline */
 .tl{list-style:none;margin:0;padding:0;position:relative}
-.tl:before{content:"";position:absolute;left:6.2em;top:6px;bottom:6px;width:2px;background:var(--gold)}
-.tl li{display:grid;grid-template-columns:6em minmax(0,1fr);gap:28px;padding:9px 0;position:relative}
-.tl li:after{content:"";position:absolute;left:calc(6.2em - 6px);top:16px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
-.tl b{font-family:"PT Serif",serif;color:var(--gold2);text-align:right;white-space:nowrap}
+.tl:before{content:"";position:absolute;left:6px;top:8px;bottom:8px;width:2px;background:var(--gold)}
+.tl li{display:grid;gap:2px;padding:9px 0 9px 32px;position:relative}
+.tl li:after{content:"";position:absolute;left:0;top:14px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.tl b{font-family:"PT Serif",serif;color:var(--gold2);font-size:18px}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
 .list li span:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
@@ -157,7 +157,7 @@ dialog.lb p{color:#eee;margin:0;padding:10px 16px;font-size:15px}
 footer{background:#26160d;color:#cdb79b;padding:30px max(5vw,16px);font-size:15px}
 footer b{color:#f0cf7d}
 @media(max-width:860px){.hero,.grid2,.place,.md{grid-template-columns:minmax(0,1fr)}.place:nth-child(even) .photo{order:0}.stage{max-height:360px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.md .ph{max-height:320px}}
-@media(max-width:600px){.logo span{display:none}.tl:before{left:6px}.tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding-left:30px}.tl li:after{left:0;top:13px}.tl b{text-align:left;white-space:normal}.list li{grid-template-columns:minmax(0,1fr);gap:0}}
+@media(max-width:600px){.logo span{display:none}.list li{grid-template-columns:minmax(0,1fr);gap:0}}
 </style>
 </head>
 <body>
