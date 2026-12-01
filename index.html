@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>«Шежіре» мектеп музейі</title>
+<meta name="description" content="Егіндікөл жалпы орта білім беретін мектебінің «Шежіре» музейі: тарих, жәдігерлер, тұлғалар, 3D тур.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Serif:wght@400;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: салтанатты, жылы, мұражайлық — алтын мен қоңыр, ауа көп
+   IDEA: музейдің өз кабинеті — қоңыр стенд, алтын шаңырақ, ақ қабырға
+   PICTURE: басты бетте айналатын 3D алтын шаңырақ, жәдігерлерде 3D шеңбер-галерея
+   COLOUR and TYPE: ақ / терең қоңыр #3a2317 / алтын #c9982f; PT Serif + PT Sans (қазақ әріптері толық)
+   LAYOUT: жабысқақ мәзір, бір уақытта бір бөлім (#hash), кең жолақтар */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1b120c);--bg2:light-dark(#f6f1e8,#24180f);--ink:light-dark(#2a1a10,#f3e9da);
+--mute:light-dark(#6d5a4b,#c5b39c);--brown:#3a2317;--brown2:#5a3824;--gold:#c9982f;--gold2:light-dark(#a87a1c,#e2b955);
+--line:light-dark(#e6dccb,#3d2c1f);--card:light-dark(#ffffff,#2a1c12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "PT Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(30px,4.4vw,48px)}h3{font-size:21px}
+p{max-width:70ch}
+a{color:var(--gold2)}
+img{max-width:100%;display:block}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.alt{background:var(--bg2)}
+.dark{background:var(--brown);color:#f3e9da}.dark .mute{color:#cdb79b}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+/* header */
+header{position:sticky;top:0;z-index:20;background:var(--brown);color:#f3e9da;border-bottom:3px solid var(--gold)}
+.hbar{display:flex;align-items:center;gap:14px;padding:8px max(3vw,12px)}
+.logo{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-family:"PT Serif",serif;font-weight:700;font-size:19px;flex:none}
+.logo svg{width:40px;height:40px}
+nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:thin;flex:1}
+nav a{flex:none;color:#eadbc4;text-decoration:none;padding:10px 11px;border-radius:8px;font-size:15px;white-space:nowrap;min-height:44px;display:flex;align-items:center}
+nav a:hover{background:#ffffff14}nav a.on{background:var(--gold);color:#2a1a10;font-weight:700}
+/* views */
+.view{display:none}.view.on{display:block;animation:rise .45s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.on{animation:none}}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;background:radial-gradient(120% 90% at 75% 40%,#5a3824 0%,#3a2317 55%,#26160d 100%);color:#f3e9da;padding:clamp(28px,5vw,72px) max(5vw,16px);position:relative;overflow:hidden}
+.hero h1{font-size:clamp(38px,6vw,68px);margin-bottom:.25em}
+.hero .sub{font-size:18px;color:#e2cfb3;margin:0 0 6px}
+.hero .motto{font-family:"PT Serif",serif;font-style:italic;font-size:clamp(19px,2.2vw,24px);color:#f0cf7d;margin:18px 0 22px}
+.stage{position:relative;aspect-ratio:1/1;max-height:520px;width:100%;cursor:grab;touch-action:pan-y}
+.stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important}
+.stage .hint{position:absolute;bottom:4px;left:0;right:0;text-align:center;font-size:13px;color:#cdb79b}
+.stage .fallback{position:absolute;inset:8%}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 20px;border-radius:999px;border:2px solid var(--gold);background:var(--gold);color:#2a1a10;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:inherit}
+.btn:hover{filter:brightness(1.08)}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--gold);border-top:1px solid var(--gold)}
+.stat{background:var(--brown);color:#f3e9da;padding:22px 16px;text-align:center}
+.stat b{display:block;font-family:"PT Serif",serif;font-size:clamp(30px,4vw,46px);color:#f0cf7d;line-height:1}
+.stat span{font-size:15px;color:#d8c4a6}
+/* ornament divider */
+.orn{display:flex;justify-content:center;margin:6px 0 20px;color:var(--gold)}
+.orn svg{width:150px;height:22px}
+.quote{font-family:"PT Serif",serif;font-size:clamp(21px,2.6vw,30px);line-height:1.35;text-align:center;max-width:900px;margin:0 auto;text-wrap:balance}
+.quote cite{display:block;margin-top:12px;font-size:17px;font-style:normal;color:var(--gold2)}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;min-height:120px;padding:18px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;transition:transform .25s,box-shadow .25s;transform-style:preserve-3d}
+.tile:hover{transform:translateY(-4px);box-shadow:0 14px 30px #3a231722;border-color:var(--gold)}
+.tile i{font-style:normal;font-family:"PT Serif",serif;font-size:30px;color:var(--gold2);line-height:1}
+.tile b{font-size:18px}.tile span{font-size:14px;color:var(--mute)}
+/* grid/card */
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.person{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0;color:inherit;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s;will-change:transform}
+.person:hover{box-shadow:0 18px 36px #3a231733;border-color:var(--gold)}
+.person .ph{aspect-ratio:4/5;background:var(--bg2);overflow:hidden;position:relative}
+.person .ph img{width:100%;height:100%;object-fit:cover;object-position:center 20%;filter:sepia(.18)}
+.person .ph .mono{position:absolute;inset:0;display:grid;place-items:center;font-family:"PT Serif",serif;font-size:64px;color:var(--gold2);background:repeating-linear-gradient(45deg,transparent 0 14px,#c9982f12 14px 15px)}
+.person .tx{padding:14px 16px 16px}
+.person b{display:block;font-family:"PT Serif",serif;font-size:18px;line-height:1.2}
+.person .yr{font-size:14px;color:var(--gold2);font-weight:700}
+.person .st{font-size:14px;color:var(--mute);margin-top:4px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,2.6vw,30px)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 18px;margin:0}
+.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:700}
+.photo{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+.photo img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.photo figcaption,.cap{font-size:14px;color:var(--mute);padding:8px 12px}
+figure{margin:0}
+/* timeline */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl:before{content:"";position:absolute;left:6.2em;top:6px;bottom:6px;width:2px;background:var(--gold)}
+.tl li{display:grid;grid-template-columns:6em minmax(0,1fr);gap:28px;padding:9px 0;position:relative}
+.tl li:after{content:"";position:absolute;left:calc(6.2em - 6px);top:16px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--gold)}
+.tl b{font-family:"PT Serif",serif;color:var(--gold2);text-align:right;white-space:nowrap}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.list li span:first-child{color:var(--gold2);font-weight:700;white-space:nowrap}
+/* places */
+.place{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(16px,3vw,36px);align-items:center;padding:26px 0;border-bottom:1px solid var(--line)}
+.place:nth-child(even) .photo{order:2}
+.place .photo{aspect-ratio:4/3}
+/* 3D carousel */
+.ring-wrap{position:relative;height:clamp(300px,42vw,440px);perspective:1300px;overflow:hidden;touch-action:pan-y;user-select:none}
+.ring{position:absolute;left:50%;top:50%;width:var(--w);height:calc(var(--w)*.7);margin-left:calc(var(--w)/-2);margin-top:calc(var(--w)*-.35);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.ring figure{position:absolute;inset:0;border-radius:12px;overflow:hidden;border:3px solid var(--gold);background:#000;backface-visibility:hidden;box-shadow:0 18px 40px #00000055}
+.ring img{width:100%;height:100%;object-fit:cover;cursor:zoom-in}
+.ring figcaption{position:absolute;left:0;right:0;bottom:0;padding:8px 10px;background:linear-gradient(transparent,#000c);color:#fff;font-size:13px}
+.ring-ctl{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.rb{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:inherit;font-size:22px}
+/* items */
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.chips li{padding:8px 14px;border-radius:999px;border:1px solid var(--gold);font-size:15px}
+.route{counter-reset:r;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+.stop{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.stop .photo{border:0;border-radius:0;aspect-ratio:16/10}
+.stop .tx{padding:14px 16px}
+.stop h3:before{counter-increment:r;content:counter(r);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#2a1a10;font-size:16px;margin-right:8px;vertical-align:2px}
+.todo{border:2px dashed var(--gold);border-radius:14px;padding:18px;color:var(--mute);background:repeating-linear-gradient(135deg,transparent 0 18px,#c9982f0d 18px 36px)}
+.todo b{color:var(--ink)}
+.score{width:100%;border-collapse:collapse;font-size:15px}
+.score td,.score th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}
+.score td:last-child,.score th:last-child{text-align:right;white-space:nowrap}
+/* tour */
+.tour{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:3px solid var(--gold);background:#120b07 url(img/zal-zhalpy.jpg) center/cover}
+.tour iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tour .cover{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:14px;background:#120b07b3;color:#f3e9da;text-align:center;padding:20px}
+/* feedback */
+form.fb{display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font:inherit;font-size:16px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:46px}
+textarea{min-height:120px;resize:vertical}
+.stars{display:flex;gap:4px}
+.stars button{background:none;border:0;font-size:32px;line-height:1;color:var(--line);padding:4px;min-width:44px;min-height:44px}
+.stars button.on{color:var(--gold)}
+.fbl{display:grid;gap:12px}
+.fbi{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:10px;padding:12px 16px}
+.fbi .h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.fbi p{margin:6px 0 0}
+.msg{min-height:1.4em;font-weight:700;color:var(--gold2)}
+/* modal */
+dialog{border:0;border-radius:18px;padding:0;max-width:min(760px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #000a}
+dialog::backdrop{background:#120b07cc}
+.md{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.md .ph img{width:100%;height:100%;object-fit:cover}
+.md .tx{padding:26px}
+.x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:50%;border:0;background:#000a;color:#fff;font-size:22px;z-index:2}
+dialog.lb{max-width:min(1200px,96vw);background:#000}
+dialog.lb img{width:100%;max-height:86vh;object-fit:contain}
+dialog.lb p{color:#eee;margin:0;padding:10px 16px;font-size:15px}
+footer{background:#26160d;color:#cdb79b;padding:30px max(5vw,16px);font-size:15px}
+footer b{color:#f0cf7d}
+@media(max-width:860px){.hero,.grid2,.place,.md{grid-template-columns:minmax(0,1fr)}.place:nth-child(even) .photo{order:0}.stage{max-height:360px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.md .ph{max-height:320px}}
+@media(max-width:600px){.logo span{display:none}.tl:before{left:6px}.tl li{grid-template-columns:minmax(0,1fr);gap:2px;padding-left:30px}.tl li:after{left:0;top:13px}.tl b{text-align:left;white-space:normal}.list li{grid-template-columns:minmax(0,1fr);gap:0}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="shan" viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="50" cy="50" r="40"/><path d="M14 38q36 30 72 0M14 62q36-30 72 0M28 18q-6 32 22 64M72 18q6 32-22 64M50 10v80"/></g></symbol>
+    <symbol id="orn" viewBox="0 0 150 22"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M0 11h48M102 11h48"/><path d="M75 3c-6 0-9 4-9 8s3 8 9 8 9-4 9-8-3-8-9-8z"/><path d="M66 11c-6-9-14-9-16-3s6 8 9 3M84 11c6-9 14-9 16-3s-6 8-9 3M66 11c-6 9-14 9-16 3M84 11c6 9 14 9 16 3"/></g></symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="hbar">
+    <a class="logo" href="#home" aria-label="Басты бет"><svg style="color:var(--gold)"><use href="#shan"/></svg><span>«Шежіре» музейі</span></a>
+    <nav id="nav" aria-label="Бөлімдер"></nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. БАСТЫ БЕТ -->
+<section class="view" id="v-home">
+  <div class="hero">
+    <div>
+      <p class="sub" id="schoolName"></p>
+      <h1>«Шежіре» мектеп музейі</h1>
+      <p class="sub">Тарих тағылымы – ұрпаққа аманат!</p>
+      <p class="motto">«Өткенін таныған ұрпақ – болашағын бағалайды»</p>
+      <div class="btns">
+        <a class="btn" href="#tur-3d">3D турға кіру</a>
+        <a class="btn ghost" href="#pasport">Музей паспорты</a>
+      </div>
+    </div>
+    <div class="stage" id="stage" aria-label="Музей белгісі – алтын шаңырақтың 3D моделі. Тышқанмен немесе саусақпен бұруға болады.">
+      <svg class="fallback" style="color:var(--gold)"><use href="#shan"/></svg>
+      <div class="hint">Шаңырақты бұрап көріңіз</div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>760</b><span>тарихи жәдігер</span></div>
+    <div class="stat"><b>64 м²</b><span>музей аумағы</span></div>
+    <div class="stat"><b>2013</b><span>құрылған жылы</span></div>
+    <div class="stat"><b>2026</b><span>жаңғыртылған жылы</span></div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <div class="orn"><svg><use href="#orn"/></svg></div>
+      <p class="quote">«Бала тәрбиесі – ұлт болашағы. Мектеп музейі – сол тәрбиенің тамырын танытатын орын.»<cite>Ахмет Байтұрсынұлы</cite></p>
+    </div>
+  </div>
+  <div class="band alt">
+    <div class="wrap grid2">
+      <div>
+        <h2>Музей туралы сөз</h2>
+        <p>Мектеп музейі – туған өлкенің тарихын, ұлттық құндылықтарды, ұрпақтар сабақтастығын және мектеп шежіресін насихаттайтын рухани-танымдық орталық.</p>
+        <p>Музей – жай ғана көне заттар сақталған орын емес. Ол – өткен тарихтың үнсіз куәгері, ұлт жадының шежіресі, жас ұрпақтың бойына отансүйгіштік қасиет дарытатын тәрбие ордасы.</p>
+        <p class="quote" style="text-align:left;font-size:22px">«Әр жәдігерде – бір тарих, әр тарихта – бір тағылым бар!»</p>
+        <p class="mute">Музей ұжымы сіздерді тарихи мұрамызбен танысуға шақырады!</p>
+      </div>
+      <figure class="photo"><img src="img/baitursynuly-qabyrga.jpg" alt="Музей кіреберісі: алтын шаңырақ және Ахмет Байтұрсынұлының сөзі" data-cap="Музей кіреберісі"></figure>
+    </div>
+  </div>
+  <div class="band">
+    <div class="wrap">
+      <h2>Музей бөлімдері</h2>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ПАСПОРТ -->
+<section class="view" id="v-pasport">
+  <div class="band"><div class="wrap grid2">
+    <div>
+      <h2>Музей паспорты</h2>
+      <dl class="facts panel">
+        <dt>Атауы</dt><dd>«Шежіре» мектеп музейі</dd>
+        <dt>Мекемесі</dt><dd id="pSchool"></dd>
+        <dt>Мекенжайы</dt><dd id="pPlace"></dd>
+        <dt>Құрылған күні</dt><dd>2013 жылғы 12 қыркүйек (мектеп директорының №69 бұйрығы)</dd>
+        <dt>Аумағы</dt><dd>64 м², арнайы кабинет</dd>
+        <dt>Қор</dt><dd>760 жәдігер</dd>
+        <dt>Жаңғыртылуы</dt><dd>2026 жыл, демеушілердің қолдауымен</dd>
+        <dt>Бейіні</dt><dd>Тарихи-өлкетану</dd>
+        <dt>Мектеп директоры</dt><dd>Жайғалиева Маржан Қожаниязқызы</dd>
+      </dl>
+    </div>
+    <div>
+      <figure class="photo" style="aspect-ratio:16/10"><img src="img/zal-zhalpy.jpg" alt="Музей залының жалпы көрінісі" data-cap="Музей залы, 2026"></figure>
+      <h3 style="margin-top:24px">Музейдің мақсаты</h3>
+      <p>Оқушылардың тарихи санасын қалыптастыру, туған жерге деген сүйіспеншілігін арттыру, ұлттық мұраларды құрметтеуге тәрбиелеу және тарихи жәдігерлер арқылы өткен мен бүгінді байланыстыру.</p>
+      <h3>Қордағы құндылықтар</h3>
+      <ul class="chips">
+        <li>Көне тұрмыстық бұйымдар</li><li>Ұлттық киімдер</li><li>Түпнұсқа құжаттар</li><li>Тарихи фотосуреттер</li><li>Ардагерлердің ордендері</li><li>Ұстаздардың құжаттары</li>
+      </ul>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <h2>Музей бөлімдері (экспозициялар)</h2>
+    <div class="tiles">
+      <div class="tile"><i>I</i><b>Ауыл тарихы</b><span>Егіндікөл, тарихи орындар</span></div>
+      <div class="tile"><i>II</i><b>Мектеп шежіресі</b><span>1929 жылдан бүгінге дейін</span></div>
+      <div class="tile"><i>III</i><b>Ұлы Отан соғысы</b><span>Майдангер ұстаздар</span></div>
+      <div class="tile"><i>IV</i><b>Еңбек ардагерлері</b><span>Ұлағатты ұстаздар</span></div>
+      <div class="tile"><i>V</i><b>Тұрмыс және дәуір</b><span>Тұрмыстық бұйымдар, кеңес дәуірі</span></div>
+      <div class="tile"><i>VI</i><b>Өнегелі әулет</b><span>Ауылдан шыққан тұлғалар</span></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 3. БЕЛСЕНДІЛЕР -->
+<section class="view" id="v-belsendiler">
+  <div class="band"><div class="wrap">
+    <h2>Музей белсенділері</h2>
+    <p>Музей белсенділері – 6–10 сынып оқушылары. Олар экскурсия жүргізеді, музей қорын толықтырады, ауыл тарихын зерттейді, іс-шаралар ұйымдастырады.</p>
+    <div class="cards" id="activists"></div>
+    <p class="todo small" style="margin-top:20px"><b>Толықтырылады:</b> белсенділердің аты-жөні, сыныбы, фотосуреті және әрқайсысының атқарған жұмысы.</p>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <h3>Белсенділердің негізгі жұмыс бағыттары</h3>
+    <ul class="chips">
+      <li>Экскурсия жүргізу</li><li>Қорды толықтыру, жәдігер жинау</li><li>Тарихи-өлкетану ізденісі</li><li>Ардагерлермен кездесу, естелік жазу</li><li>Іс-шара ұйымдастыру</li><li>Сайт пен әлеуметтік желіні жүргізу</li>
+    </ul>
+  </div></div>
+</section>
+
+<!-- 4. ЭКСКУРСИЯЛАР -->
+<section class="view" id="v-ekskursiya">
+  <div class="band"><div class="wrap">
+    <h2>Музейдегі экскурсиялар</h2>
+    <p>Экскурсия маршруты музей залының экспозициялары бойынша құрылған. Әр аялдамада жас экскурсоводтар 2–3 жәдігердің тарихын, маңызын және ерекшелігін таныстырады.</p>
+    <div class="route" id="route"></div>
+  </div></div>
+  <div class="band alt"><div class="wrap grid2">
+    <div>
+      <h3>«Жас экскурсовод»</h3>
+      <p>Экскурсовод музейдегі 2–3 жәдігерді немесе экспозицияны 5–7 минут ішінде таныстырады: жәдігердің тарихы, маңызы, ерекшелігі.</p>
+      <p class="todo small"><b>Толықтырылады:</b> экскурсия видеосы, экскурсоводтың аты-жөні, келушілер саны.</p>
+    </div>
+    <div class="panel">
+      <h3>Экскурсияға келу</h3>
+      <p class="mute">Сыныптар, қонақтар мен ата-аналар үшін экскурсия алдын ала келісім бойынша өткізіледі. Байланыс: мектеп әкімшілігі.</p>
+      <a class="btn" href="#tur-3d">Виртуалды экскурсия (3D)</a>
+    </div>
+  </div></div>
+</section>
+
+<!-- 5. ІС-ШАРАЛАР -->
+<section class="view" id="v-is-sharalar">
+  <div class="band"><div class="wrap">
+    <h2>Іс-шаралар</h2>
+    <ul class="tl">
+      <li><b>2026</b><span><strong>Музей кабинетінің жаңғыртылуы.</strong> Демеушілердің қолдауымен музей заманауи үлгіде қайта жасақталып, жаңа мазмұнмен толықтырылды.</span></li>
+      <li><b>Қараша 2026</b><span><strong>«Музей вернисажы» фестивалінің мектепішілік және аудандық кезеңдері.</strong></span></li>
+      <li><b>7–9 желтоқсан 2026</b><span><strong>Облыстық «Музей вернисажы» фестивалі.</strong> Номинациялар: «Музей белсенділері», «Жас экскурсовод», «Бір жәдігер – бір әлем».</span></li>
+    </ul>
+    <p class="todo small" style="margin-top:24px"><b>Толықтырылады:</b> өткізілген іс-шаралардың фотоесептері (ардагерлермен кездесу, тарихи сағаттар, мерекелік экскурсиялар).</p>
+  </div></div>
+</section>
+
+<!-- 6. ЖӘДІГЕРЛЕР -->
+<section class="view" id="v-zhadigerler">
+  <div class="band dark"><div class="wrap">
+    <h2>Жәдігерлер суреттері</h2>
+    <p class="mute">Галереяны бұрап қараңыз: батырмалар, тышқан немесе саусақ арқылы. Суретті басса, үлкейеді.</p>
+    <div class="ring-wrap" id="ringWrap"><div class="ring" id="ring"></div></div>
+    <div class="ring-ctl"><button class="rb" id="rPrev" aria-label="Алдыңғы">‹</button><button class="rb" id="rNext" aria-label="Келесі">›</button></div>
+  </div></div>
+  <div class="band"><div class="wrap grid2">
+    <div>
+      <h3>Экспозициядағы жәдігерлер</h3>
+      <ul class="chips">
+        <li>Жазу машинкасы</li><li>Есепшот</li><li>Кинокамера</li><li>Фотоаппарат</li><li>Керосин шам</li><li>«Россия-323» электрофоны</li><li>Теледидар</li><li>Бейнемагнитофон</li><li>Сырмақ, кебеже</li><li>Самаурын, шәугім</li><li>Ұлттық киімдер</li><li>Ұстаздардың кітаптары мен құжаттары</li>
+      </ul>
+    </div>
+    <p class="todo small"><b>Толықтырылады:</b> әр жәдігердің жеке суреті мен анықтамасы (атауы, жылы, кім тапсырды, тарихы).</p>
+  </div></div>
+</section>
+
+<!-- 7. 3D ТУР -->
+<section class="view" id="v-tur-3d">
+  <div class="band dark"><div class="wrap">
+    <h2>Музейге 3D виртуалды саяхат</h2>
+    <p class="mute">Музей залын 360° айналып көріңіз. Тур ашылмаса немесе толық экранда көргіңіз келсе, төмендегі батырманы басыңыз.</p>
+    <div class="tour" id="tour">
+      <div class="cover"><h3>Виртуалды тур</h3><button class="btn" id="tourLoad">Турды осы жерде ашу</button><a class="btn ghost" id="tourLink" target="_blank" rel="noopener">Жаңа бетте ашу</a></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 8. ПІКІР -->
+<section class="view" id="v-pikir">
+  <div class="band"><div class="wrap grid2">
+    <div>
+      <h2>Пікір қалдыру</h2>
+      <p class="mute">Музей туралы ойыңызды, ұсынысыңызды жазыңыз. Пікірлер тексерілгеннен кейін жарияланады.</p>
+      <form class="fb panel" id="fb">
+        <label>Аты-жөніңіз<input id="fName" required maxlength="60" autocomplete="name"></label>
+        <label>Кімсіз?<select id="fRole"><option>Оқушы</option><option>Ата-ана</option><option>Ұстаз</option><option>Қонақ</option></select></label>
+        <div><span style="font-weight:700;font-size:15px">Баға</span><div class="stars" id="stars"></div></div>
+        <label>Пікіріңіз<textarea id="fText" required maxlength="800"></textarea></label>
+        <button class="btn" type="submit">Жіберу</button>
+        <div class="msg" id="fMsg" role="status"></div>
+      </form>
+    </div>
+    <div>
+      <h3>Келушілер пікірлері</h3>
+      <div class="fbl" id="fbList"></div>
+    </div>
+  </div></div>
+</section>
+
+<!-- 9. ЗЕРТТЕУ -->
+<section class="view" id="v-zertteu">
+  <div class="band"><div class="wrap">
+    <h2>Зерттеу жұмысы: «Бір жәдігер – бір әлем»</h2>
+    <p>Музей белсенділерінің іздестіру-зерттеу жұмысы: экспедиция, жорық материалдары, архив деректері мен естеліктер негізінде бір жәдігердің тарихын ашу.</p>
+    <div class="route">
+      <div class="stop"><div class="tx"><h3>Тақырып пен мақсат</h3><p class="mute">Жәдігер, оның өзектілігі, зерттеудің мақсаты мен міндеттері.</p></div></div>
+      <div class="stop"><div class="tx"><h3>Жәдігер</h3><p class="mute">Сипаттамасы, жасалған уақыты, музейге қалай келгені.</p></div></div>
+      <div class="stop"><div class="tx"><h3>Зерттеу барысы</h3><p class="mute">Архив деректері, естеліктер, сұхбаттар, экспедиция.</p></div></div>
+      <div class="stop"><div class="tx"><h3>Нәтиже мен жаңалық</h3><p class="mute">Анықталған жаңа деректер, қорытынды.</p></div></div>
+    </div>
+    <p class="todo" style="margin-top:22px"><b>Толықтырылады:</b> зерттеу жұмысының тақырыбы, авторы (оқушы, сыныбы), жетекшісі, жұмыс мәтіні (10–12 бет) және презентациясы (15 слайдқа дейін).</p>
+  </div></div>
+</section>
+
+<!-- 10. АУЫЛ ТАРИХЫ -->
+<section class="view" id="v-auyl">
+  <div class="band dark"><div class="wrap">
+    <h2>Егіндікөл, аяулы бір жерімсің...</h2>
+    <p class="quote" style="text-align:left;font-size:22px;color:#f0cf7d">Ауыл тарихы – ел тарихы.</p>
+    <p>Егіндікөл – жер аты. Есенаман тауының етегіне егін салған Сейтек руы тарыдан жыл сайын мол өнім алған соң, бұл жерді «Егіндікөл» деп атаған: көгеріп шыққан тары көлкіп жатқан көлдей болып көрінеді екен.</p>
+  </div></div>
+  <div class="band"><div class="wrap grid2">
+    <div><h3>Ауыл шежіресі</h3><ul class="tl" id="village"></ul></div>
+    <div>
+      <h3>Совхоз басшылары</h3>
+      <ul class="list"><li><span>1967–1970</span><span>Нұрғалиев Ғабдолла</span></li><li><span>1970–1973</span><span>Әлиев Әбдірашит</span></li><li><span>1973–1983</span><span>Матжанов Жүсіп</span></li><li><span>1983–1995</span><span>Карманов Хамит</span></li><li><span>1995–1999</span><span>Тоқсанов Қайыржан Виленұлы (өндірістік кооператив)</span></li></ul>
+      <h3 style="margin-top:26px">Ауылдық округ әкімдері</h3>
+      <ul class="list" id="akims"></ul>
+    </div>
+  </div></div>
+  <div class="band alt"><div class="wrap">
+    <h2>Ауылдың тарихи орындары</h2>
+    <div id="places"></div>
+  </div></div>
+</section>
+
+<!-- 11. МЕКТЕП ТАРИХЫ -->
+<section class="view" id="v-mektep">
+  <div class="band"><div class="wrap grid2">
+    <div>
+      <h2>Мектеп тарихы</h2>
+      <p>Егіндікөлде балаларды оқыту ісі 1929 жылы қолға алынды. Алғашқы мектеп меңгерушісі Лұқпанов Ғабусан ескіше де, жаңаша да білім алған ұстаз еді. Мектеп кейін өз ауылын ғана емес, Қосағаш, Алғабас, Қоскөл, Шалғын ауылдарындағы бастауыш мектеп түлектерін де қамтыды.</p>
+      <ul class="tl" id="school"></ul>
+    </div>
+    <div>
+      <figure class="photo"><img src="img/top-mugalimder1.jpg" alt="Мектеп ұжымы, архив суреті" data-cap="Мектеп ұжымы (архив)"></figure>
+      <h3 style="margin-top:24px">Мектеп басшылары</h3>
+      <ul class="list" id="directors"></ul>
+    </div>
+  </div></div>
+</section>
+
+<!-- 12. ҰОС АРДАГЕРЛЕРІ -->
+<section class="view" id="v-ardagerler">
+  <div class="band dark"><div class="wrap grid2">
+    <div>
+      <h2>Ұлы Отан соғысы ардагерлері</h2>
+      <p class="quote" style="text-align:left;font-size:21px;color:#f0cf7d">«Әрбір ардагердің жүрегінде – елге деген адалдық, ал әрбір ұстаздың жүрегінде – ұрпаққа деген махаббат жатады.»</p>
+      <p class="mute">Майданнан оралып, мектепте ұстаздық еткен ардагерлер ауыл жастарының тәрбиешісі болды.</p>
+    </div>
+    <figure class="photo"><img src="img/kasymov-stend.jpg" alt="Қасымов Сабыр Қасымұлына арналған музей стенді" data-cap="Қасымов Сабыр Қасымұлына арналған стенд"></figure>
+  </div></div>
+  <div class="band"><div class="wrap"><div class="cards" id="veterans"></div>
+    <figure class="photo" style="margin-top:28px"><img src="img/ardagerler-qabyrga.jpg" alt="Музейдегі ардагерлер портреттері" data-cap="Музейдегі ардагерлер мен ұстаздар портреттері"><figcaption>Музейдегі ардагерлер мен ұстаздар портреттері</figcaption></figure>
+  </div></div>
+</section>
+
+<!-- 13. ЕҢБЕК АРДАГЕРЛЕРІ -->
+<section class="view" id="v-enbek">
+  <div class="band alt"><div class="wrap">
+    <h2>Еңбек ардагерлері – ұлағатты ұстаздар</h2>
+    <p class="mute">«Ұстаз жолы – ұлы жол!» Егіндікөл мектебінде ұрпақ тәрбиелеген ұстаздар. Толық өмірбаянын оқу үшін суретті басыңыз.</p>
+    <div class="cards" id="teachers" style="margin-top:20px"></div>
+  </div></div>
+</section>
+
+<!-- 14. ТАНЫМАЛ ТҰЛҒАЛАР -->
+<section class="view" id="v-tulgalar">
+  <div class="band"><div class="wrap">
+    <h2>Танымал тұлғалар</h2>
+    <p class="mute">Егіндікөл топырағынан түлеп ұшқан, ел танитын азаматтар.</p>
+    <div class="cards" id="famous" style="margin-top:20px"></div>
+  </div></div>
+  <div class="band alt"><div class="wrap grid2">
+    <div><h3>«Өнегелі әулет – өрелі ұрпақ»</h3><p>Музейдің бұл экспозициясы ауылдан шыққан әулеттер мен олардың ұрпақтарының еңбек жолына арналған. Витринада ауыл тұлғалары туралы кітаптар, естелік жинақтар сақтаулы.</p></div>
+    <figure class="photo"><img src="img/onegeli-aulet.jpg" alt="«Өнегелі әулет – өрелі ұрпақ» экспозициясы" data-cap="«Өнегелі әулет – өрелі ұрпақ» экспозициясы"></figure>
+  </div></div>
+</section>
+
+<!-- 15. ЖЕТІСТІКТЕР -->
+<section class="view" id="v-zhetistik">
+  <div class="band"><div class="wrap">
+    <h2>Жетістіктер</h2>
+    <div class="tiles">
+      <div class="tile"><i>2013</i><b>Музей ашылды</b><span>64 м² арнайы кабинет</span></div>
+      <div class="tile"><i>760</i><b>Жәдігер жиналды</b><span>Қор тұрақты толығуда</span></div>
+      <div class="tile"><i>2026</i><b>Музей жаңғыртылды</b><span>Заманауи экспозиция, 3D тур</span></div>
+      <div class="tile"><i>2026</i><b>«Музей вернисажы»</b><span>Облыстық фестиваль қатысушысы</span></div>
+    </div>
+    <p class="todo" style="margin-top:22px"><b>Толықтырылады:</b> дипломдар, алғыс хаттар, сертификаттар суреттері; байқау нәтижелері (жылы, деңгейі, орны).</p>
+  </div></div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>«Шежіре» мектеп музейі</b><br>
+    <span id="fSchool"></span> · <span id="fPlace"></span><br>
+    <span class="small">«Тарих тағылымы – ұрпаққа аманат!»</span>
+  </div>
+</footer>
+
+<dialog id="dlg"><button class="x" id="dlgX" aria-label="Жабу">×</button><div id="dlgBody"></div></dialog>
+<dialog id="lb" class="lb"><button class="x" id="lbX" aria-label="Жабу">×</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+
+<script src="data.js"></script>
+<script>
+{
+const M=window.MUSEUM, $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SECTIONS=[["home","Басты бет","Музей туралы сөз"],["pasport","Музей паспорты","Музей туралы ақпарат"],["belsendiler","Белсенділер","Музей белсенділері"],["ekskursiya","Экскурсиялар","Экскурсия маршруты"],["is-sharalar","Іс-шаралар","Музей өміріндегі оқиғалар"],["zhadigerler","Жәдігерлер","3D галерея"],["tur-3d","3D тур","Виртуалды саяхат"],["pikir","Пікір","Пікір қалдыру"],["zertteu","Зерттеу","«Бір жәдігер – бір әлем»"],["auyl","Ауыл тарихы","Егіндікөл шежіресі"],["mektep","Мектеп тарихы","1929 жылдан бері"],["ardagerler","ҰОС ардагерлері","Майдангер ұстаздар"],["enbek","Еңбек ардагерлері","Ұлағатты ұстаздар"],["tulgalar","Танымал тұлғалар","Ауылдың мақтанышы"],["zhetistik","Жетістіктер","Марапаттар мен нәтижелер"]];
+$('#nav').innerHTML=SECTIONS.map(s=>`<a href="#${s[0]}" data-v="${s[0]}">${s[1]}</a>`).join('');
+$('#tiles').innerHTML=SECTIONS.slice(1).map((s,i)=>`<a class="tile" href="#${s[0]}"><i>${i+1}</i><b>${s[1]}</b><span>${s[2]}</span></a>`).join('');
+['#schoolName','#pSchool','#fSchool'].forEach(s=>$(s).textContent=M.school);
+['#pPlace','#fPlace'].forEach(s=>$(s).textContent=M.place);
+
+/* router */
+function show(){const id=(location.hash||'#home').slice(1);const v=document.getElementById('v-'+id)?id:'home';
+  document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.v===v);if(a.dataset.v===v)a.scrollIntoView({block:'nearest',inline:'center'})});
+  window.scrollTo(0,0);if(v==='zhadigerler')layoutRing();}
+addEventListener('hashchange',show);
+
+/* people */
+const initials=n=>n.split(' ').slice(0,2).map(w=>w[0]).join('');
+function cards(list,el,key){$(el).innerHTML=list.map((p,i)=>`<button class="person" data-k="${key}" data-i="${i}">
+  <div class="ph">${p.img?`<img loading="lazy" src="img/${esc(p.img)}.jpg" alt="${esc(p.n)}">`:`<div class="mono">${esc(initials(p.n))}</div>`}</div>
+  <div class="tx"><b>${esc(p.n)}</b>${p.y?`<span class="yr">${esc(p.y)}</span>`:''}${p.s?`<div class="st">${esc(p.s)}</div>`:''}</div></button>`).join('');}
+const LISTS={v:VETERANS,t:TEACHERS,f:FAMOUS};
+cards(VETERANS,'#veterans','v');cards(TEACHERS,'#teachers','t');cards(FAMOUS,'#famous','f');
+document.addEventListener('click',e=>{const b=e.target.closest('.person[data-k]');if(b){const p=LISTS[b.dataset.k][+b.dataset.i];
+  $('#dlgBody').innerHTML=`<div class="md"><div class="ph">${p.img?`<img src="img/${esc(p.img)}.jpg" alt="${esc(p.n)}">`:''}</div><div class="tx"><h3>${esc(p.n)}</h3>${p.y?`<p class="yr" style="color:var(--gold2);font-weight:700;margin:0">${esc(p.y)}</p>`:''}${p.s?`<p class="mute">${esc(p.s)}</p>`:''}<p>${esc(p.d||'Өмірбаяны толықтырылады.')}</p></div></div>`;
+  $('#dlg').showModal();return;}
+  const im=e.target.closest('.photo img,.ring img,.stop img');if(im&&!drag.moved){$('#lbImg').src=im.src;$('#lbImg').alt=im.alt;$('#lbCap').textContent=im.dataset.cap||im.alt;$('#lb').showModal();}});
+$('#dlgX').onclick=()=>$('#dlg').close();$('#lbX').onclick=()=>$('#lb').close();
+['#dlg','#lb'].forEach(s=>$(s).addEventListener('click',e=>{if(e.target===e.currentTarget)e.currentTarget.close()}));
+
+/* 3D tilt on cards */
+const fine=matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches;
+if(fine)document.addEventListener('pointermove',e=>{const c=e.target.closest('.person');document.querySelectorAll('.person.tilt').forEach(x=>{if(x!==c){x.style.transform='';x.classList.remove('tilt')}});
+  if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  c.classList.add('tilt');c.style.transform=`perspective(800px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateY(-4px)`;});
+
+/* activists */
+const roles=[["Экскурсовод","Музей экспозицияларын таныстырады"],["Экскурсовод","Жәдігерлердің тарихын баяндайды"],["Зерттеуші","«Бір жәдігер – бір әлем» жобасы"],["Қор сақтаушы","Жәдігерлерді тіркеп, сипаттайды"],["Медиа-белсенді","Фото, видео, сайт"],["Іс-шара ұйымдастырушы","Кездесулер мен тарихи сағаттар"]];
+$('#activists').innerHTML=roles.map((r,i)=>`<div class="person"><div class="ph"><div class="mono">${i+1}</div></div><div class="tx"><b>${r[0]}</b><div class="st">${r[1]}</div></div></div>`).join('');
+
+/* route */
+const stops=[["baitursynuly-qabyrga","Кіреберіс","Алтын шаңырақ белгісі және Ахмет Байтұрсынұлының тәрбие туралы сөзі."],["zal-ekspoziciya","Кеңес дәуірінің жәдігерлері","Жазу машинкасы, есепшот, кинокамера, фотоаппарат, керосин шам."],["zal-zhalpy","Мектеп шежіресі","Витриналардағы архив суреттері, ұстаздардың құжаттары, кітаптары."],["kasymov-stend","Қасымов Сабыр Қасымұлы","Майдангер ұстаздың өмірбаяны және отбасылық суреттері."],["ardagerler-qabyrga","Ардагерлер қабырғасы","Ұлы Отан соғысы және еңбек ардагерлерінің портреттері."],["onegeli-aulet","«Өнегелі әулет – өрелі ұрпақ»","Ауылдан шыққан тұлғалар және олар туралы кітаптар."]];
+$('#route').innerHTML=stops.map(s=>`<div class="stop"><figure class="photo"><img loading="lazy" src="img/${s[0]}.jpg" alt="${s[1]}" data-cap="${s[1]}"></figure><div class="tx"><h3>${s[1]}</h3><p class="mute">${s[2]}</p></div></div>`).join('');
+
+/* history lists */
+const tl=a=>a.map(r=>`<li><b>${esc(r[0])}</b><span>${esc(r[1])}</span></li>`).join('');
+const li=a=>a.map(r=>`<li><span>${esc(r[0])}</span><span>${esc(r[1])}</span></li>`).join('');
+$('#village').innerHTML=tl(VILLAGE);$('#school').innerHTML=tl(SCHOOL);$('#directors').innerHTML=li(DIRECTORS);$('#akims').innerHTML=li(AKIMS);
+$('#places').innerHTML=PLACES.map(p=>`<article class="place"><figure class="photo"><img loading="lazy" src="img/${p.img}.jpg" alt="${esc(p.t)}" data-cap="${esc(p.t)}"></figure><div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p></div></article>`).join('');
+
+/* 3D ring gallery */
+const ring=$('#ring'),rw=$('#ringWrap');let ang=0,step=360/GALLERY.length;
+ring.innerHTML=GALLERY.map(g=>`<figure><img src="img/${g[0]}.jpg" alt="${esc(g[1])}" data-cap="${esc(g[1])}" draggable="false"><figcaption>${esc(g[1])}</figcaption></figure>`).join('');
+function layoutRing(){const w=Math.min(380,rw.clientWidth*.58);ring.style.setProperty('--w',w+'px');const r=Math.round((w/2)/Math.tan(Math.PI/GALLERY.length))+24;
+  [...ring.children].forEach((f,i)=>f.style.transform=`rotateY(${i*step}deg) translateZ(${r}px)`);ring.dataset.r=r;rot();}
+function rot(){ring.style.transform=`translateZ(${-ring.dataset.r}px) rotateY(${ang}deg)`;}
+$('#rPrev').onclick=()=>{ang+=step;rot()};$('#rNext').onclick=()=>{ang-=step;rot()};
+rw.tabIndex=0;rw.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){ang+=step;rot()}if(e.key==='ArrowRight'){ang-=step;rot()}});
+const drag={x:0,moved:false,down:false};
+rw.addEventListener('pointerdown',e=>{drag.down=true;drag.x=e.clientX;drag.moved=false;ring.style.transition='none'});
+addEventListener('pointermove',e=>{if(!drag.down)return;const dx=e.clientX-drag.x;if(Math.abs(dx)>4)drag.moved=true;ang+=dx*.3;drag.x=e.clientX;rot()});
+addEventListener('pointerup',()=>{if(!drag.down)return;drag.down=false;ring.style.transition='';ang=Math.round(ang/step)*step;rot();setTimeout(()=>drag.moved=false,30)});
+addEventListener('resize',()=>{if($('#v-zhadigerler').classList.contains('on'))layoutRing()});
+
+/* 3D tour */
+$('#tourLink').href=M.tour3d;
+$('#tourLoad').onclick=()=>{const f=document.createElement('iframe');f.src=M.tour3d;f.allow='fullscreen; xr-spatial-tracking; gyroscope; accelerometer';f.allowFullscreen=true;f.title='Музейдің 3D туры';$('#tour').innerHTML='';$('#tour').append(f)};
+
+/* feedback */
+let rating=5;const st=$('#stars');
+function drawStars(){st.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="${i<=rating?'on':''}" data-s="${i}" aria-label="${i} жұлдыз">★</button>`).join('')}
+st.addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){rating=+b.dataset.s;drawStars()}});drawStars();
+const KEY='shezhire-pikir';
+const local=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}};
+function renderFb(list){$('#fbList').innerHTML=list.length?list.slice().reverse().map(f=>`<div class="fbi"><div class="h"><b style="color:var(--ink)">${esc(f.name)} · ${esc(f.role)}</b><span>${'★'.repeat(+f.rating||0)} ${esc(f.date)}</span></div><p>${esc(f.text)}</p></div>`).join(''):'<p class="mute">Әзірге пікір жоқ. Бірінші болып пікір қалдырыңыз!</p>'}
+async function loadFb(){if(M.feedbackUrl){try{const r=await fetch(M.feedbackUrl);renderFb(await r.json());return}catch(e){}}renderFb(local())}
+$('#fb').addEventListener('submit',async e=>{e.preventDefault();
+  const item={name:$('#fName').value.trim(),role:$('#fRole').value,rating,text:$('#fText').value.trim(),date:new Date().toLocaleDateString('kk-KZ')};
+  if(!item.name||!item.text)return;
+  if(M.feedbackUrl){try{await fetch(M.feedbackUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify(item)});$('#fMsg').textContent='Рақмет! Пікіріңіз жіберілді.'}catch(err){$('#fMsg').textContent='Жіберу мүмкін болмады, кейін қайталаңыз.';return}}
+  else{const l=local();l.push(item);try{localStorage.setItem(KEY,JSON.stringify(l))}catch{}$('#fMsg').textContent='Рақмет! Пікіріңіз қабылданды.';renderFb(l)}
+  e.target.reset();rating=5;drawStars();if(M.feedbackUrl)setTimeout(loadFb,1500)});
+loadFb();
+
+show();
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* 3D алтын шаңырақ */
+const stage=document.getElementById('stage');
+if(window.THREE&&stage){try{
+const R=THREE,scene=new R.Scene(),cam=new R.PerspectiveCamera(36,1,.1,100);cam.position.set(0,2.6,6.4);cam.lookAt(0,.1,0);
+const rd=new R.WebGLRenderer({antialias:true,alpha:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));
+stage.prepend(rd.domElement);stage.querySelector('.fallback').remove();
+const gold=new R.MeshPhongMaterial({color:0xb98526,specular:0xffe2a0,shininess:70,emissive:0x140a02});
+const wood=new R.MeshPhongMaterial({color:0x7a4a22,shininess:20});
+const g=new R.Group();scene.add(g);
+const RAD=1.35;
+g.add(new R.Mesh(new R.TorusGeometry(RAD,.085,24,140),gold));
+g.add(new R.Mesh(new R.TorusGeometry(RAD-.12,.03,12,140),gold));
+const arc=(axis,off)=>{const L=Math.sqrt(RAD*RAD-off*off),pts=[];for(let i=0;i<=40;i++){const t=-1+2*i/40,a=t*L,h=.62*(1-t*t)*(1-Math.abs(off)/RAD*.35);pts.push(axis?new R.Vector3(off,h,a):new R.Vector3(a,h,off))}
+  g.add(new R.Mesh(new R.TubeGeometry(new R.CatmullRomCurve3(pts),60,.055,12,false),gold));};
+[-.62,0,.62].forEach(o=>{arc(0,o);arc(1,o)});
+for(let i=0;i<32;i++){const a=i/32*Math.PI*2,len=.8,p=new R.Mesh(new R.CylinderGeometry(.022,.03,len,8),wood);
+  const dir=new R.Vector3(Math.cos(a),-.55,Math.sin(a)).normalize();p.position.set(Math.cos(a)*RAD,0,Math.sin(a)*RAD).add(dir.clone().multiplyScalar(len/2));
+  p.quaternion.setFromUnitVectors(new R.Vector3(0,1,0),dir);g.add(p);}
+g.position.y=.2;
+scene.add(new R.AmbientLight(0xfff2dc,.35));
+const k=new R.DirectionalLight(0xffffff,.65);k.position.set(3,5,4);scene.add(k);
+const p1=new R.PointLight(0xffc870,.7,20);p1.position.set(-3,2,2);scene.add(p1);
+const p2=new R.PointLight(0xffffff,.35,20);p2.position.set(2,-2,3);scene.add(p2);
+function size(){const w=stage.clientWidth,h=stage.clientHeight;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();}
+new ResizeObserver(size).observe(stage);size();
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;let vy=calm?0:.004,rx=.15,down=false,lx=0,ly=0;
+stage.addEventListener('pointerdown',e=>{down=true;lx=e.clientX;ly=e.clientY;stage.setPointerCapture(e.pointerId);stage.style.cursor='grabbing'});
+stage.addEventListener('pointermove',e=>{if(!down)return;g.rotation.y+=(e.clientX-lx)*.01;rx=Math.max(-.6,Math.min(.9,rx+(e.clientY-ly)*.006));lx=e.clientX;ly=e.clientY;});
+stage.addEventListener('pointerup',()=>{down=false;stage.style.cursor=''});
+(function loop(){if(!down)g.rotation.y+=vy;g.rotation.x+=(rx-g.rotation.x)*.08;if(document.getElementById('v-home').classList.contains('on'))rd.render(scene,cam);requestAnimationFrame(loop)})();
+}catch(e){console.warn(e)}}
+}
+</script>
+</body>
+</html>
