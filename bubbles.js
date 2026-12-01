@@ -24,8 +24,6 @@
     const b = document.createElement('button'); b.className = 'bub-n'; b.type = 'button';
     b.style.backgroundImage = `url("img/${it.img}.jpg")`; b.setAttribute('aria-label', it.title);
     b.addEventListener('click', () => choose(i));
-    b.addEventListener('pointerenter', () => { tip.textContent = it.title; tip.style.opacity = 1; hover = i; });
-    b.addEventListener('pointerleave', () => { tip.style.opacity = 0; hover = -1; });
     field.append(b);
     return { el: b, x: 0, y: 0, vx: 0, vy: 0, r: 0, seed: .65 + ((i * 37) % 11) / 20 };
   });
@@ -61,19 +59,22 @@
   const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   function step() {
     if (!W) return;
+    /* тышқан астындағы шеңбер орнында тұрады */
+    let h = -1;
+    if (mx > -1e3) for (let i = 0; i < nodes.length; i++) { const n = nodes[i]; if (n.r > 4 && Math.hypot(n.x - mx, n.y - my) < n.r) { h = i; break; } }
+    if (h !== hover) { hover = h; tip.style.opacity = h < 0 ? 0 : 1; if (h >= 0) tip.textContent = items[h].title; }
+    const still = hover >= 0;
     const k = Math.min(W, H) / 640, nAct = nodes.filter((n, i) => active(i)).length;
-    const big = Math.min(W, H) * (nAct > 12 ? .2 : nAct > 1 ? .24 : .3);
-    const free = Math.max(0,   .44 * W * H - Math.PI * (big + 8) ** 2);
-    const small = Math.max(14, Math.min(62 * k, Math.sqrt(free / (Math.max(nAct - 1, 1) * Math.PI * 1.05)) - 4 * k));
+    const big = Math.min(W, H) * (nAct > 12 ? .22 : nAct > 1 ? .24 : .3);
+    const free = Math.max(0,   .5 * W * H - Math.PI * (big + 8) ** 2);
+    const small = Math.max(14, Math.min(78 * k, Math.sqrt(free / (Math.max(nAct - 1, 1) * Math.PI * 1.05)) - 4 * k));
     nodes.forEach((n, i) => {
-      const on = active(i), tr = !on ? 0 : i === sel ? big : small * n.seed * (i === hover ? 1.25 : 1);
+      const on = active(i), tr = !on ? 0 : i === sel ? big : small * n.seed * (i === hover ? 1.15 : 1);
       n.r += (tr - n.r) * (calm ? 1 : .12);
       n.el.classList.toggle('off', !on);
       const cx = W / 2, cy = H / 2;
       if (i === sel) { n.vx += (cx - n.x) * .08; n.vy += (cy - n.y) * .08; }
-      else { n.vx += (cx - n.x) * .004; n.vy += (cy - n.y) * .004; }
-      const dx = n.x - mx, dy = n.y - my, d = Math.hypot(dx, dy);
-      if (on && i !== sel && d < n.r + 70 && d > 0) { const f = (n.r + 70 - d) * .02; n.vx += dx / d * f; n.vy += dy / d * f; }
+      else if (i !== hover) { n.vx += (cx - n.x) * .004; n.vy += (cy - n.y) * .004; }
     });
     for (let it = 0; it < 3; it++) for (let a = 0; a < nodes.length; a++) {
       const A = nodes[a]; if (A.r < 1) continue;
@@ -82,13 +83,16 @@
         let dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy) || .01; const m = A.r + B.r + 7 * k;
         if (d < m) {
           const o = (m - d) / d; dx *= o; dy *= o;
-          const wa = a === sel ? 0 : b === sel ? 1 : .5, wb = 1 - wa;
+          const fa = a === sel || a === hover, fb = b === sel || b === hover;
+          if (fa && fb) continue;
+          const wa = fa ? 0 : fb ? 1 : .5, wb = 1 - wa;
           A.x -= dx * wa; A.y -= dy * wa; B.x += dx * wb; B.y += dy * wb;
         }
       }
     }
-    nodes.forEach(n => {
-      n.vx *= .82; n.vy *= .82; n.x += n.vx; n.y += n.vy;
+    nodes.forEach((n, i) => {
+      if (i === hover) { n.vx = n.vy = 0; }
+      const damp = still ? .6 : .82; n.vx *= damp; n.vy *= damp; n.x += n.vx; n.y += n.vy;
       n.x = Math.max(n.r + 4, Math.min(W - n.r - 4, n.x)); n.y = Math.max(n.r + 4, Math.min(H - n.r - 4, n.y));
       n.el.style.transform = `translate(${n.x.toFixed(1)}px,${n.y.toFixed(1)}px) scale(${(n.r / 200).toFixed(4)})`;
       n.el.style.setProperty('--ib', (200 / Math.max(n.r, 1)).toFixed(2));
