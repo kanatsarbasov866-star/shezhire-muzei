@@ -7,17 +7,20 @@
   /* деректер: сайттағы бар материалдан жиналады */
   const items = [];
   const add = (cat, img, title, sub, person) => items.push({ cat, img, title, sub, person });
+  ARTIFACTS.forEach(a => { add('zhad', 'zhad/' + a[0], a[1], a[3]); items[items.length - 1].cap = a[1] + ' – ' + a[2]; });
   GALLERY.slice(0, 6).forEach(g => add('zal', g[0], g[1], 'Музей экспозициясы'));
   GALLERY.slice(6).forEach(g => add('arhiv', g[0], g[1], 'Архив суреті'));
   PLACES.forEach(p => add('auyl', p.img, p.t, 'Ауылдың тарихи орны', null));
   VETERANS.filter(p => p.img).forEach(p => add('uos', p.img, p.n, p.s, p));
+  UOS_WALL.forEach(x => add('uos', 'uos/' + x[0], x[1], 'Ұлы Отан соғысының ардагері', { img: 'uos/' + x[0], n: x[1], s: 'Ұлы Отан соғысының ардагері' }));
+  TYL.forEach(x => add('tyl', 'tyl/' + x[0], x[1], 'Еңбек ардагері', { img: 'tyl/' + x[0], n: x[1], s: 'Еңбек ардагері' }));
   TEACHERS.filter(p => p.img).forEach(p => add('ustaz', p.img, p.n, p.s, p));
   FAMOUS.filter(p => p.img).forEach(p => add('tulga', p.img, p.n, p.s || 'Танымал тұлға', p));
   PLACES.forEach((p, i) => items[items.findIndex(x => x.img === p.img)].desc = p.d);
 
-  const CATS = [['all', 'Барлығы'], ['zal', 'Музей залы'], ['arhiv', 'Архив суреттері'], ['auyl', 'Ауыл тарихы'], ['uos', 'ҰОС ардагерлері'], ['ustaz', 'Ұстаздар'], ['tulga', 'Танымал тұлғалар']];
-  let filter = 'all', sel = items.findIndex(x => x.img === 'zal-zhalpy');
-  fl.innerHTML = CATS.map(([k, t]) => `<li><button data-c="${k}" class="${k === 'all' ? 'on' : ''}">${t}<small>${k === 'all' ? items.length : items.filter(x => x.cat === k).length}</small></button></li>`).join('');
+  const CATS = [['zhad', 'Жәдігерлер'], ['zal', 'Музей залы'], ['arhiv', 'Архив суреттері'], ['auyl', 'Ауыл тарихы'], ['uos', 'ҰОС ардагерлері'], ['tyl', 'Еңбек ардагерлері'], ['ustaz', 'Ұстаздар'], ['tulga', 'Танымал тұлғалар'], ['all', 'Барлығы']];
+  let filter = 'zhad', sel = 0;
+  fl.innerHTML = CATS.map(([k, t]) => `<li><button data-c="${k}" class="${k === 'zhad' ? 'on' : ''}">${t}<small>${k === 'all' ? items.length : items.filter(x => x.cat === k).length}</small></button></li>`).join('');
 
   const tip = document.createElement('div'); tip.className = 'bub-tip'; field.append(tip);
   const nodes = items.map((it, i) => {
@@ -31,7 +34,7 @@
 
   const active = i => filter === 'all' || items[i].cat === filter;
   function choose(i) {
-    if (i === sel) { const it = items[i]; if (it.person) SHEZHIRE.openPerson(it.person); else SHEZHIRE.openPhoto(`img/${it.img}.jpg`, it.title); return; }
+    if (i === sel) { const it = items[i]; if (it.person) SHEZHIRE.openPerson(it.person); else SHEZHIRE.openPhoto(`img/${it.img}.jpg`, it.cap || it.title); return; }
     sel = i; nodes[i].vx += (W / 2 - nodes[i].x) * .05; nodes[i].vy += (H / 2 - nodes[i].y) * .05; caption();
   }
   function caption() {
